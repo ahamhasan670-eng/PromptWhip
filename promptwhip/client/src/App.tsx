@@ -3,6 +3,7 @@ import { useGame } from "./store";
 import { Logo } from "./components/Logo";
 import { ErrorBanner } from "./components/ErrorBanner";
 import { ChatPanel } from "./components/ChatPanel";
+import { DotField } from "./components/DotField";
 import { Landing } from "./screens/Landing";
 import { CreateRoom } from "./screens/CreateRoom";
 import { JoinRoom } from "./screens/JoinRoom";
@@ -24,6 +25,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <DotField />
       <div className="screen">
         <ErrorBanner />
 
