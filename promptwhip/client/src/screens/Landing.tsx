@@ -16,15 +16,6 @@ export function Landing({ onCreate, onJoin }: { onCreate: () => void; onJoin: ()
           Join a room
         </button>
       </div>
-      <div className="surface-card" style={{ marginTop: 18 }}>
-        <h3 style={{ marginBottom: 10 }}>How it works</h3>
-        <ol style={{ margin: 0, paddingLeft: 20, lineHeight: 1.9 }}>
-          <li>One person hosts and shares a short room code.</li>
-          <li>Everyone answers two ridiculous prompts from their own device.</li>
-          <li>Answers go head-to-head and the room votes anonymously.</li>
-          <li>Points, chaos, and a final leaderboard follow.</li>
-        </ol>
-      </div>
     </div>
   );
 }
