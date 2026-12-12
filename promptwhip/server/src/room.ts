@@ -385,20 +385,19 @@ export class Room {
     const order = shuffle(activePlayers.map((p) => p.id));
     const n = order.length;
 
-    // Build a cycle so every player gets exactly two prompts, paired with
-    // their circle-neighbors. One prompt per edge of the cycle.
+    // Build a cycle so every player is paired with their circle-neighbors
+    // for voting, but everyone answers the SAME single prompt this round.
     const finalPrompts = this.isFinalRound ? shuffle(getFinalRoundPrompts()) : undefined;
-    const edgePrompts = this.takePrompts(n, finalPrompts);
+    const roundPrompt = this.takePrompts(1, finalPrompts)[0];
+    const edgePrompts = new Array(n).fill(roundPrompt);
 
     const prompts = new Map<string, PromptRecord[]>();
-    for (const id of order) prompts.set(id, []);
+    for (const id of order) prompts.set(id, [roundPrompt]);
 
     this.matchupQueue = order.map((id, i) => {
       const a = id;
       const b = order[(i + 1) % n];
       const prompt = edgePrompts[i];
-      prompts.get(a)!.push(prompt);
-      prompts.get(b)!.push(prompt);
       return {
         matchupId: nanoid(8),
         promptId: prompt.id,
